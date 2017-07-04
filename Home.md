@@ -35,7 +35,6 @@ ReactDOM.render(
     
     componentWillMount(){
       //alert("Will");
-      clearInterval(this.timerID);
     }
     
     render(){
@@ -49,6 +48,10 @@ ReactDOM.render(
         () => this.tick()
         ,1000
       );
+    }
+    
+    componentWillUnmount(){
+        clearInterval(this.timerID);
     }
   }
 
