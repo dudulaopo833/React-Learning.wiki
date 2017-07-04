@@ -17,18 +17,38 @@ ReactDOM.render(
   document.getElementById('container')
 );
 
-# React 的生命周期
-  class Clock extends React.Component {
-    constructor (props){　//constructor and props to set the state
-      super(props); //super to call first.
-      this.state = {
+# React 的生命周期，componentWillMount -> render -> componentDidMount -> compoenetWillUnmount
+    class Clock extends React.Component {
+    constructor (props){ // constructor 生成构造函数
+      super(props);　//调用父类
+      this.state = {　//定义state
         time : new Date(),
       }
     }
     
+    tick(){
+      this.setState({　//setState　去改变state的值
+        time : new Date(),
+      }
+      );
+    }
+    
+    componentWillMount(){
+      //alert("Will");
+      clearInterval(this.timerID);
+    }
+    
     render(){
+      //alert("Rendering");
       return <div> {this.state.time.toLocaleTimeString()} </div>
     }  
+    
+    componentDidMount(){
+      //alert("Did");
+      this.timerID = setInterval(
+        () => this.tick()
+        ,1000
+      );
+    }
   }
-
 
